@@ -784,5 +784,110 @@
       }
     });
   </script>
+<script>
+    // Fallback automático de video temático en memoria si no existe ./video-pyme.mp4 ni carga fuente remota
+    (function setupThemeVideoFallback() {
+      const vid = document.querySelector('#video-cafe video');
+      if (!vid) return;
+
+      let fallbackCreated = false;
+      function createCoffeeClip() {
+        if (fallbackCreated || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return;
+        fallbackCreated = true;
+
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 360;
+        const ctx = c.getContext('2d');
+        const stream = c.captureStream(24);
+        let chunks = [];
+        let rec;
+        try {
+          rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        } catch (e) {
+          return;
+        }
+
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const wasPlaying = !vid.paused;
+          vid.src = url;
+          vid.load();
+          if (wasPlaying) vid.play().catch(() => {});
+        };
+
+        let frame = 0;
+        const totalFrames = 72; // ~3 segundos a 24 fps
+        rec.start();
+
+        const interval = setInterval(() => {
+          frame++;
+          // Fondo cálido de tostaduría y barra
+          const grad = ctx.createLinearGradient(0, 0, 640, 360);
+          grad.addColorStop(0, '#1e3328');
+          grad.addColorStop(1, '#3a2832');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 640, 360);
+
+          // Taza y vapor animado (café de especialidad)
+          ctx.fillStyle = '#f6f3ec';
+          ctx.beginPath();
+          ctx.roundRect(235, 190, 150, 95, [8, 8, 42, 42]);
+          ctx.fill();
+
+          // Asa
+          ctx.strokeStyle = '#f6f3ec';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(388, 232, 24, -Math.PI / 2, Math.PI / 2);
+          ctx.stroke();
+
+          // Superficie de café / crema
+          ctx.fillStyle = '#6f4730';
+          ctx.beginPath();
+          ctx.ellipse(310, 194, 68, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Vapor ascendente
+          ctx.strokeStyle = 'rgba(246, 243, 236, 0.55)';
+          ctx.lineWidth = 4;
+          for (let i = 0; i < 3; i++) {
+            const bx = 275 + i * 35;
+            const wave = Math.sin(frame * 0.22 + i) * 10;
+            ctx.beginPath();
+            ctx.moveTo(bx + wave, 168);
+            ctx.quadraticCurveTo(bx - wave, 140, bx + wave, 112);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#f6f3ec';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('VERDANTIA — Extracción en Barra y Tueste', 36, 46);
+          ctx.font = '14px sans-serif';
+          ctx.fillStyle = '#d6e4da';
+          ctx.fillText('Demo local activa (sube video-pyme.mp4 para usar tu propio clip)', 36, 330);
+
+          if (frame >= totalFrames) {
+            clearInterval(interval);
+            rec.stop();
+          }
+        }, 1000 / 24);
+      }
+
+      vid.addEventListener('error', createCoffeeClip, true);
+      const lastSource = vid.querySelector('source:last-of-type');
+      if (lastSource) {
+        lastSource.addEventListener('error', () => {
+          setTimeout(() => {
+            if (!vid.duration || Number.isNaN(vid.duration)) {
+              createCoffeeClip();
+            }
+          }, 800);
+        });
+      }
+    })();
+</script>
 </body>
 </html>
