@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERDANTIA — Cafetería &amp; Tostaduría de Especialidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #f6f3ec;
+      --paper-card: #ffffff;
+      --sage-soft: #e6ece6;
+      --forest: #243b2f;
+      --forest-mid: #3a5a49;
+      --plum: #6d4c5d;
+      --ink: #1c2420;
+      --ink-muted: #4b5550;
+      --line: #d6d0c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--ink);
+      line-height: 1.72;
+      text-align: justify;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', serif;
+      color: var(--forest);
+      text-align: left;
+    }
+
+    p, li, span, label {
+      text-align: justify;
+    }
+
+    a {
+      color: var(--forest-mid);
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--plum);
+    }
+
+    /* Barra superior pegajosa */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+
+    .logo-main {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+    }
+
+    .logo-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Botón de audio ambiental */
+    .audio-pill {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      background: var(--forest);
+      color: #f6f3ec;
+      border: 2px solid var(--plum);
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(28, 36, 32, 0.25);
+    }
+
+    .audio-pill:hover {
+      background: var(--plum);
+    }
+
+    /* Hero asimétrico de dos columnas */
+    .hero-split {
+      max-width: 1240px;
+      margin: 2.5rem auto 3rem;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--forest);
+      border: 1px solid #b8c9bc;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-split h1 {
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+
+    .hero-split p {
+      color: var(--ink-muted);
+      margin-bottom: 1.6rem;
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-solid {
+      background: var(--forest);
+      color: #f6f3ec;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-solid:hover {
+      background: var(--plum);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1.5px solid var(--forest);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--sage-soft);
+    }
+
+    .hero-photo-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 18px 40px rgba(36, 59, 47, 0.08);
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .hero-photo-note {
+      margin-top: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Contenedor general */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto 3.5rem;
+      padding: 0 5%;
+    }
+
+    .sec-head {
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--plum);
+      padding-left: 1rem;
+    }
+
+    .sec-head span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--plum);
+      margin-bottom: 0.25rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+    }
+
+    /* Pestañas / tarjetas de identidad */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .paper-box {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem;
+    }
+
+    .paper-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      color: var(--forest);
+    }
+
+    /* Catálogo horizontal tipo vitrina */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-item {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 0.55rem;
+    }
+
+    .pill-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--plum);
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    .menu-actions {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Sección de Video temático de café */
+    .video-showcase {
+      background: var(--sage-soft);
+      border: 1px solid #c3d1c6;
+      border-radius: 18px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .video-box {
+      background: #141c18;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Banda de seguimiento de pedidos + horarios */
+    .ops-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .tracker-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin: 0.8rem 0;
+      background: var(--cream-bg);
+    }
+
+    .tracker-output {
+      margin-top: 0.9rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: var(--sage-soft);
+      border-left: 4px solid var(--forest);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .schedule-list {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .schedule-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    /* Reseñas y enlaces */
+    .reviews-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .links-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .link-tile {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: block;
+    }
+
+    .link-tile:hover {
+      border-color: var(--plum);
+      transform: translateY(-2px);
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 32, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: var(--paper-card);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.8rem;
+      border: 1px solid var(--line);
+    }
+
+    footer {
+      background: var(--forest);
+      color: #f6f3ec;
+      padding: 2.2rem 6%;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: #d6e4da;
+    }
+
+    @media (max-width: 920px) {
+      .hero-split, .video-showcase, .ops-band {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="ambientAudio" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="audioToggle" class="audio-pill" type="button">
+    <span id="audioText">Activar música de fondo</span>
+  </button>
+
+  <nav class="navbar">
+    <a href="#top" class="logo-wrap">
+      <span class="logo-main">VERDANTIA</span>
+      <span class="logo-tag">Cafetería &amp; Tostaduría</span>
+    </a>
+    <div class="nav-menu">
+      <a href="#top">Inicio</a>
+      <a href="#identidad">Nosotros</a>
+      <a href="#carta">Catálogo</a>
+      <a href="#video-cafe">Video en Barra</a>
+      <a href="#pedidos">Pedidos &amp; Horario</a>
+      <a href="#opiniones">Reseñas</a>
+      <a href="#hipervinculos">Enlaces</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero-split">
+    <div>
+      <span class="hero-badge">Tostaduría Artesanal &bull; Desde 2018</span>
+      <h1>Café de Origen, Tueste Preciso y Calma Cotidiana</h1>
+      <p>
+        En Verdantia seleccionamos granos de altura y preparamos infusiones botánicas en lotes pequeños para
+        conservar su frescura aromática. Nuestro espacio combina barra de filtrados, repostería horneada cada
+        mañana y atención cercana para clientes habituales y oficinas.
+      </p>
+      <div class="cta-row">
+        <a href="#carta" class="btn-solid">Explorar catálogo</a>
+        <a href="#video-cafe" class="btn-outline">Ver video de preparación</a>
+      </div>
+    </div>
+    <div class="hero-photo-card">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1100&q=85" alt="Preparación de café de especialidad en barra" />
+      <p class="hero-photo-note">
+        Extracción diaria calibrada en Bulevar del Roble, Local 4 &mdash; Tueste semanal con trazabilidad de lote.
+      </p>
+    </div>
+  </header>
+
+  <section id="identidad" class="wrap">
+    <div class="sec-head">
+      <span>Nuestra Esencia</span>
+      <h2>Quiénes Somos</h2>
+    </div>
+    <div class="identity-grid">
+      <article class="paper-box">
+        <h3>Historia</h3>
+        <p>
+          Fundada en 2018 por el maestro tostador Mateo Salgado y la barista Valeria Mendoza, Verdantia inició con
+          una tostadora de tambor de cinco kilogramos y hoy abastece tanto su barra principal como suscripciones
+          quincenales de grano fresco.
+        </p>
+      </article>
+      <article class="paper-box">
+        <h3>Misión</h3>
+        <p>
+          Acercar cafés de especialidad y bebidas botánicas equilibradas mediante procesos consistentes, asesoría
+          cercana y un entorno tranquilo que invite a disfrutar cada taza sin prisas.
+        </p>
+      </article>
+      <article class="paper-box">
+        <h3>Visión</h3>
+        <p>
+          Consolidarnos para 2030 como una cafetería y micro-tostaduría de referencia regional por la calidad de
+          sus perfiles sensoriales, empaques responsables y hospitalidad constante.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="carta" class="wrap">
+    <div class="sec-head">
+      <span>Selección de Temporada</span>
+      <h2>Catálogo de Granos, Bebidas y Panadería</h2>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-item">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" alt="Latte artesanal en taza de cerámica" />
+        <div class="menu-body">
+          <span class="pill-cat">Bebidas de Barra</span>
+          <h3>Latte Botánico Cardamomo</h3>
+          <span class="price-tag">$4.50 USD</span>
+          <p>Doble shot de espresso balanceado con leche vaporizada y un toque aromático de cardamomo natural.</p>
+          <div class="menu-actions">
+            <button class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="showModal('Latte Botánico Cardamomo', '$4.50 USD', 'Notas de cacao suave, pan tostado y especia fresca. Disponible en 8 oz y 12 oz, caliente o frío.')">Ver ficha</button>
+            <a href="#pedidos">Solicitar &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=900&q=80" alt="Granos de café recién tostados" />
+        <div class="menu-body">
+          <span class="pill-cat">Grano Entero / Molido</span>
+          <h3>Lote Cumbre Verde 340g</h3>
+          <span class="price-tag">$14.00 USD</span>
+          <p>Tueste medio versátil para V60, prensa francesa o cafetera de goteo, con cuerpo sedoso y final dulce.</p>
+          <div class="menu-actions">
+            <button class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="showModal('Lote Cumbre Verde 340g', '$14.00 USD', 'Perfil sensorial: caña de azúcar, avellana y ciruela madura. Bolsa con válvula desgasificadora.')">Ver ficha</button>
+            <a href="#pedidos">Solicitar &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80" alt="Cold brew servido con hielo" />
+        <div class="menu-body">
+          <span class="pill-cat">Extracción en Frío</span>
+          <h3>Cold Brew Reserva 18h</h3>
+          <span class="price-tag">$4.85 USD</span>
+          <p>Maceración lenta en frío durante dieciocho horas que resalta el dulzor natural sin amargor.</p>
+          <div class="menu-actions">
+            <button class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="showModal('Cold Brew Reserva 18h', '$4.85 USD', 'Notas de chocolate amargo suave y caramelo tostado, servido sobre hielo cristalino.')">Ver ficha</button>
+            <a href="#pedidos">Solicitar &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Croissant artesanal recién horneado" />
+        <div class="menu-body">
+          <span class="pill-cat">Panadería Matutina</span>
+          <h3>Croissant Integral de Semillas</h3>
+          <span class="price-tag">$3.60 USD</span>
+          <p>Hojaldre de fermentación lenta horneado cada mañana con semillas tostadas de girasol y ajonjolí.</p>
+          <div class="menu-actions">
+            <button class="btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="showModal('Croissant Integral de Semillas', '$3.60 USD', 'Corteza crujiente y miga alveolada, ideal para acompañar bebidas filtradas o espresso.')">Ver ficha</button>
+            <a href="#pedidos">Solicitar &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="video-cafe" class="wrap">
+    <div class="video-showcase">
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80">
+          <source src="./video-pyme.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-coffee-into-a-cup-in-slow-motion-41573-large.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-barista-pouring-milk-into-a-coffee-cup-41575-large.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom: 1rem;">
+          <span>Demostración Audiovisual</span>
+          <h2>Extracción y Servicio en Barra</h2>
+        </div>
+        <p style="margin-bottom: 1rem;">
+          En este video se muestra el vertido y preparación de café en barra, integrando contenido audiovisual
+          realista acorde con la identidad de nuestra cafetería y tostaduría. Si deseas usar tu propio clip en
+          GitHub, basta con subirlo como <strong>video-pyme.mp4</strong> junto a este archivo HTML.
+        </p>
+        <div class="cta-row">
+          <a href="#carta" class="btn-solid">Ver productos</a>
+          <a href="https://developer.mozilla.org/es/docs/Web/HTML/Element/video" target="_blank" rel="noopener noreferrer" class="btn-outline">Referencia HTML5</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pedidos" class="wrap">
+    <div class="sec-head">
+      <span>Atención al Cliente</span>
+      <h2>Seguimiento de Pedidos y Horarios</h2>
+    </div>
+    <div class="ops-band">
+      <div class="paper-box">
+        <h3>Consultar Estado de Orden</h3>
+        <p>Ingresa tu código de pedido para verificar el estado de tueste, empaque o entrega en barra.</p>
+        <input id="orderInput" class="tracker-input" type="text" placeholder="Ej: VRD-2026-101" />
+        <div class="cta-row">
+          <button class="btn-solid" type="button" onclick="checkOrder()">Consultar estado</button>
+          <button class="btn-outline" type="button" onclick="listOrders()">Ver códigos demo</button>
+        </div>
+        <div id="orderResult" class="tracker-output"></div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--ink-muted);">
+          <strong>Contacto directo:</strong> +593 4 289 4410 &bull; +593 98 412 7730 &bull; hola@verdantia.ejemplo
+        </p>
+      </div>
+
+      <div class="paper-box">
+        <h3>Horario Semanal y Ubicación</h3>
+        <p>Visítanos en <strong>Bulevar del Roble, Local 4</strong> dentro de nuestra franja de atención:</p>
+        <ul class="schedule-list">
+          <li><span>Lunes a Miércoles</span><strong>07:30 – 20:00</strong></li>
+          <li><span>Jueves</span><strong>07:30 – 20:30</strong></li>
+          <li><span>Viernes</span><strong>07:30 – 21:00</strong></li>
+          <li><span>Sábado</span><strong>08:30 – 21:00</strong></li>
+          <li><span>Domingo</span><strong style="color: var(--plum);">Cerrado por tueste</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones" class="wrap">
+    <div class="sec-head">
+      <span>Experiencias</span>
+      <h2>Reseñas de Nuestros Visitantes</h2>
+    </div>
+    <div class="reviews-row">
+      <article class="paper-box">
+        <p style="color: var(--plum); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"Excelente atención y café siempre fresco. El ambiente sereno hace que sea mi punto favorito para trabajar."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Camila R. &bull; Diseñadora</p>
+      </article>
+      <article class="paper-box">
+        <p style="color: var(--plum); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"El Lote Cumbre Verde quedó increíble en cafetera de filtro. Se nota la precisión en el punto de tueste."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Andrés P. &bull; Analista de Operaciones</p>
+      </article>
+      <article class="paper-box">
+        <p style="color: var(--plum); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"Muy buena relación calidad-precio. Pedí para recoger y todo estuvo listo exactamente a la hora acordada."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Daniela M. &bull; Arquitecta</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="hipervinculos" class="wrap">
+    <div class="sec-head">
+      <span>Navegación Web</span>
+      <h2>Hipervínculos Internos y Externos</h2>
+    </div>
+    <div class="links-bar">
+      <a class="link-tile" href="#top">
+        <strong>Portada Verdantia</strong>
+        <span>Regresar al inicio de la página</span>
+      </a>
+      <a class="link-tile" href="#carta">
+        <strong>Catálogo de Productos</strong>
+        <span>Explorar bebidas y granos</span>
+      </a>
+      <a class="link-tile" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+        <strong>MDN Web Docs (HTML)</strong>
+        <span>Documentación estándar de desarrollo web</span>
+      </a>
+      <a class="link-tile" href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">
+        <strong>GitHub Pages</strong>
+        <span>Alojamiento gratuito para sitios estáticos</span>
+      </a>
+    </div>
+  </section>
+
+  <div id="detailModal" class="modal-bg" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <span id="mPrice" class="pill-cat"></span>
+      <h3 id="mTitle" style="font-size: 1.7rem; margin: 0.4rem 0 0.8rem;"></h3>
+      <p id="mDesc" style="margin-bottom: 1.3rem;"></p>
+      <button class="btn-solid" type="button" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+      <p><strong>VERDANTIA</strong> &mdash; Cafetería &amp; Tostaduría de Especialidad (Empresa PyME ficticia).</p>
+      <p><a href="#top">Inicio</a> &bull; <a href="#carta">Catálogo</a> &bull; <a href="#video-cafe">Video</a> &bull; <a href="#hipervinculos">Enlaces</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const orders = {
+      "VRD-2026-101": "Pedido VRD-2026-101: Lote Cumbre Verde 340g + Latte Botánico — Listo para retiro en barra.",
+      "VRD-2026-102": "Pedido VRD-2026-102: Cold Brew Reserva 18h x2 — En preparación de despacho local.",
+      "VRD-2026-103": "Pedido VRD-2026-103: Croissant Integral + Lote Cumbre Verde — Entregado satisfactoriamente."
+    };
+
+    function checkOrder() {
+      const val = document.getElementById("orderInput").value.trim().toUpperCase();
+      const box = document.getElementById("orderResult");
+      box.style.display = "block";
+      if (!val) {
+        box.innerHTML = "Ingresa un código de orden (por ejemplo: <strong>VRD-2026-101</strong>).";
+      } else if (orders[val]) {
+        box.innerHTML = orders[val];
+      } else {
+        box.innerHTML = "Código <strong>" + val + "</strong> no encontrado. Prueba con VRD-2026-101, VRD-2026-102 o VRD-2026-103.";
+      }
+    }
+
+    function listOrders() {
+      const box = document.getElementById("orderResult");
+      box.style.display = "block";
+      box.innerHTML = "<strong>Códigos de demostración:</strong> VRD-2026-101, VRD-2026-102 y VRD-2026-103.";
+    }
+
+    function showModal(title, price, desc) {
+      document.getElementById("mTitle").textContent = title;
+      document.getElementById("mPrice").textContent = "PRECIO REFERENCIAL: " + price;
+      document.getElementById("mDesc").textContent = desc;
+      document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").style.display = "none";
+    }
+
+    const audio = document.getElementById("ambientAudio");
+    const btn = document.getElementById("audioToggle");
+    const txt = document.getElementById("audioText");
+    let playing = false;
+
+    btn.addEventListener("click", () => {
+      if (!playing) {
+        audio.play().then(() => {
+          playing = true;
+          txt.textContent = "Pausar música de fondo";
+        }).catch(() => {
+          txt.textContent = "Audio no disponible";
+        });
+      } else {
+        audio.pause();
+        playing = false;
+        txt.textContent = "Activar música de fondo";
+      }
+    });
+  </script>
+</body>
+</html>
